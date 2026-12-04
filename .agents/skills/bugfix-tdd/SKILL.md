@@ -62,6 +62,15 @@ class, missing guardrail, or project-specific workflow lesson. The canonical
 record is `docs/learnings/`; legacy files such as `BUG_PATTERNS.md` and
 `LESSONS_LEARNED.md` may be candidate artifacts when a project still uses them.
 
+For each captured bug class, record:
+- **Root cause** — what actually went wrong, not just the symptom
+- **Principle** — the highest-level rule that would prevent the class
+- **Anti-pattern** — the specific shortcut or oversight that caused it
+- **Current enforcement** — test, lint rule, or doc that now catches it
+- **Next enforcement candidate** — the mechanical guardrail that would prevent recurrence if none yet exists
+
+**Promote when a pattern repeats or has high blast radius:** extract the principle to `docs/ai/`, add a regression test, write a lint restriction, build a shared factory, or harden an API contract. A bug is only fully learned when its class leaves behind a guardrail that makes the next similar mistake harder to write.
+
 ### 6. Summarize
 
 Tell the user:
