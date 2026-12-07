@@ -62,6 +62,19 @@ class, missing guardrail, or project-specific workflow lesson. The canonical
 record is `docs/learnings/`; legacy files such as `BUG_PATTERNS.md` and
 `LESSONS_LEARNED.md` may be candidate artifacts when a project still uses them.
 
+**Climb to the principle.** Before capturing, climb one rung above the specific
+symptom: ask why the bug was possible, what class of mistake it represents, and
+what guardrail would prevent the next one. Capture the highest actionable
+principle, not just the incident. Name at least one candidate prevention
+artifact — a failing test, lint rule, shared helper, skill update, or
+`docs/ai` entry — and mark it required or proposed. See the abstraction-ladder
+guidance in `docs/ai/learning-system.md`.
+
+During multi-bug shakedown sessions, note when the same class recurs. A
+repeating pattern signals elevation: extract a mechanical guardrail (test,
+lint restriction, shared factory, or nested AGENTS rule) rather than logging
+the same principle again.
+
 ### 6. Summarize
 
 Tell the user:
