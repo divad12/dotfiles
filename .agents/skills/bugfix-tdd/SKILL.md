@@ -62,6 +62,12 @@ class, missing guardrail, or project-specific workflow lesson. The canonical
 record is `docs/learnings/`; legacy files such as `BUG_PATTERNS.md` and
 `LESSONS_LEARNED.md` may be candidate artifacts when a project still uses them.
 
+For each captured learning, assess whether the bug class warrants a mechanical
+guardrail beyond the new regression test: a lint rule, a type constraint, a
+shared helper that makes the wrong call structurally impossible, or a schema
+check. If one is feasible, propose or implement it now. A bug is fully learned
+when recurrence is mechanically harder, not just when the test passes.
+
 ### 6. Summarize
 
 Tell the user:
