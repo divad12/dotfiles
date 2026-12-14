@@ -62,6 +62,12 @@ class, missing guardrail, or project-specific workflow lesson. The canonical
 record is `docs/learnings/`; legacy files such as `BUG_PATTERNS.md` and
 `LESSONS_LEARNED.md` may be candidate artifacts when a project still uses them.
 
+A fix is complete only when it leaves a mechanical or documented guardrail that
+makes the next similar bug harder to write. The learning entry should name the
+enforcement surface (regression test, lint rule, shared helper, skill update, or
+docs change) and mark it required or proposed. If the guardrail is bounded and
+clear, implement it before closing the fix.
+
 ### 6. Summarize
 
 Tell the user:
