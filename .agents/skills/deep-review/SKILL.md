@@ -81,7 +81,7 @@ Treat the answer as review evidence, not as self-deprecation.
 
 **Why this exists:** The agent that wrote the code and the agent reviewing it share the same context window. Rules read at session start fade as context fills. This review step re-reads project rules with fresh eyes and systematically checks the diff against them.
 
-**Step 1: Re-read the project rules.** Read CLAUDE.md (or AGENTS.md) and any docs it references that are relevant to the changed files. Don't rely on what you "remember" from earlier in the session - actually re-read them now. If the project has a reference table mapping topics to docs (e.g. "forms -> docs/ai/form-guidelines.md"), read the docs that match the changed file types.
+**Step 1: Re-read the project rules.** Read CLAUDE.md (or AGENTS.md) and any docs it references that are relevant to the changed files. Don't rely on what you "remember" from earlier in the session - actually re-read them now. If the project has a reference table mapping topics to docs (e.g. "forms -> docs/ai/form-guidelines.md"), read the docs that match the changed file types. While reading, also note areas the project explicitly de-scopes — phrases like "No X yet", "X is not needed", "skip X", or "X out of scope" (e.g. "No ARIA/screen reader work yet", "desktop-only"). Keep this list; findings targeting de-scoped capabilities are inadmissible.
 
 **Step 2: For each rule, grep the diff for violations.** Common patterns to check (adapt to the project's specific rules):
 
@@ -203,7 +203,8 @@ If the diff includes frontend files (`.tsx`, `.jsx`, `.css`, `.scss`, or compone
 3. **Interact with the UI** - click buttons, fill forms, hover over elements, tab through:
    - `browser_click`, `browser_type`, `browser_hover`, `browser_press_key`
    - Take snapshots/screenshots after interactions to verify behavior
-4. Review against these criteria:
+4. Before reviewing, check AGENTS.md for explicitly de-scoped capabilities (e.g. "No ARIA/screen reader work yet", "desktop-only", "no-mobile", "no-i18n"). Do not raise findings for de-scoped areas — they are inadmissible by the same rule as step 1.5.
+   Review against these criteria:
    - **Visual hierarchy and layout** - spacing, alignment, clear entry points
    - **Interactive states** - loading, empty, error, hover, focus, disabled (actually trigger each one)
    - **Accessibility** - contrast ratios (WCAG AA), keyboard navigation (tab through the page), screen reader support (check snapshot roles/labels), `prefers-reduced-motion`
@@ -218,6 +219,8 @@ Skip this review entirely if no frontend files are in the diff.
 ### 3. Consolidate findings
 
 Once all reviews are complete, merge the results:
+
+0. **De-scope filter.** Before bucketing any finding, check whether it targets a capability the project's AGENTS.md / CLAUDE.md explicitly de-scoped (noted in step 1.5). These findings are inadmissible — remove them before categorizing. If any are removed, note the count and de-scoped area in the summary ("Dropped N findings: project de-scopes [area]") so the user can see what was excluded without digging.
 
 1. **Deduplicate** - if multiple reviews flag the same issue, mention it once and note that multiple reviewers caught it (higher confidence).
 2. **Categorize** every finding into one of three buckets:
