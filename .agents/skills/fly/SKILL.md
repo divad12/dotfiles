@@ -149,6 +149,8 @@ Standard Task-dispatch flow per steps A-G below.
       <comma-separated list from the task's `Pre-reading:` line in the checklist>
 
       Subagents do not inherit the orchestrator's CLAUDE.md or SessionStart context, so these docs must be loaded explicitly. They contain project conventions and gotchas (e.g., memory-pressure patterns, schema invariants) that prevent expensive failures.
+
+   4. **Verify plan stubs against source.** Plan code skeletons and signatures are simplifications. Before writing code that touches an existing hook, function, type, or DB/cache model, read the actual source (hook file, `schema.prisma`, type definition) and confirm return shapes (e.g. full query result vs bare data), key/unique-index fields, and import paths. Trust the source over the plan text, and note any divergence in your report.
    ```
 
    If no injected steps, say "None." If the task has no `Pre-reading:` line in the checklist, omit section 3 entirely.
