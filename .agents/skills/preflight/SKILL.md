@@ -280,6 +280,12 @@ For each task, check whether the task has a `write failing test` + `verify test 
 
 The plan file is never modified. `/fly` instructs implementers to honor both plan steps and `[INJECTED]` checklist-only steps.
 
+### Plan-stub verification
+
+**Why:** plan-authored code stubs are written from memory and routinely diverge from the real code: a React Query hook described as returning bare data actually returns the full `UseQueryResult`; a cache described as keyed by place IDs is keyed by lat/lng columns; a type described as a Prisma import is an internal interface. Each mismatch costs the implementer a discovery detour, or ships a wrong assumption if it goes unnoticed.
+
+For each task whose steps include a code stub that touches an existing hook, model, schema, or type, add an `[INJECTED]` checkbox at the top of the step list: `[INJECTED] Read the actual source (hook/type file, schema, unique-index fields) the stub depends on before writing tests or code; where it differs from the plan, follow the source and note the deviation`. Skip it for tasks that only create new code with no stub dependencies.
+
 ### Manual-test convertibility analysis
 
 For each phase, sweep ALL manual verification work the plan calls out. Sources:
